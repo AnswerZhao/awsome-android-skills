@@ -213,7 +213,6 @@ Kotlin 团队和 Gradle 团队的官方 skill（不在 android/skills 仓库内�
 - [minitap-ai/mobile-use](https://github.com/minitap-ai/mobile-use) —— 开源自然语言 Android 设备与 iOS Simulator 操作 agent，采用多 agent planner/executor 架构，提供本地设备 quickstart、benchmark runner 和 `mobile-use-setup` agent skill；AndroidWorld 成绩为项目自报。`agent framework + SKILL.md` · Apache-2.0
 - [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) —— GitHub Actions 模板，在 Android 模拟器和 iOS Simulator 上并行运行 persona 驱动的 Claude 测试 agent；用截图报告流程、翻译、布局和无障碍问题，制品加密，有成本/停止上限，并明确说明结果非确定。`QA template + plugin + workflows` · MIT
 - [google-research/android_world](https://github.com/google-research/android_world) —— 面向自主 Android agent 的可复现真实模拟器 benchmark：20 个应用中的 116 个手工任务、动态参数实例化、稳定奖励信号和 MiniWoB++ 集成。`benchmark/environment` · Apache-2.0 · 比多数条目更早，但仍在维护，并被当前移动 agent 项目使用
-- [THUDM/Android-Lab](https://github.com/THUDM/Android-Lab) —— 系统化的 Android agent benchmark 与训练框架：9 个可离线运行应用中的 138 个任务、预定义 AVD/Docker 环境、可复现评测指标，以及 Android Instruct 数据集。`benchmark/environment + dataset` · MIT · 最近更新 2025-08
 
 ## 通用工程参考（非 Android 专属）
 
