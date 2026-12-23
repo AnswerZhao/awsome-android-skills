@@ -17,11 +17,12 @@ Agent Skill 是模块化的 `SKILL.md` 指令文件，教会 AI 编码助手（C
 - [厂商 / SDK Skills](#厂商--sdk-skills)
 - [规则与指令](#规则与指令)
 - [适合与 skill 搭配的工具](#适合与-skill-搭配的工具)
+- [移动 GUI Agent 与评测](#移动-gui-agent-与评测)
 - [通用工程参考（非 Android 专属）](#通用工程参考非-android-专属)
 - [使用本仓库的 Skills](#使用本仓库的-skills)
 - [贡献](#贡献)
 
-社区条目统一写成 ``- [名称](链接) —— 用途。`形态` · license · 备注``。正文刻意不写 star 数：star 变化很快，只能说明热度，不能证明质量。链接最近一次核验时间为 2026-12-14。
+社区条目统一写成 ``- [名称](链接) —— 用途。`形态` · license · 备注``。正文刻意不写 star 数：star 变化很快，只能说明热度，不能证明质量。链接最近一次核验时间为 2026-12-23。
 
 ## 官方 Skills
 
@@ -174,6 +175,7 @@ Kotlin 团队和 Gradle 团队的官方 skill（不在 android/skills 仓库内�
 - [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) —— 17 个 Copilot 目录结构的 skill，覆盖架构/Hilt、数据层、协程、Compose、Gradle、无障碍。`SKILL.md (.github/skills)` · Apache-2.0 · 最近更新 2026-07
 - [android-native-dev (MiniMax-AI/skills)](https://github.com/MiniMax-AI/skills/tree/main/skills/android-native-dev) —— 通用的 Android 原生开发指南：Material 3、Compose、无障碍、构建排错；可能与官方 skill 有重叠。`SKILL.md` · MIT
 - [Drjacky/claude-android-ninja](https://github.com/Drjacky/claude-android-ninja) —— 单个大而全的 Android skill（模块化架构、Hilt、Room、Navigation 3、Gradle），附大量参考资料和模板；个人维护，内容未完整审阅。`SKILL.md` · Apache-2.0 · 最近更新 2026-09
+- [fluxxion82/android-emulator-skill](https://github.com/fluxxion82/android-emulator-skill) —— 让编码 agent 通过 `adb`、`uiautomator`、emulator 工具和 Gradle 构建、测试并驱动 Android 应用的脚本；解析器 fixture 来自真实 API 33/35 模拟器，CI 覆盖模拟器测试和 Claude Code/Codex 插件安装。`SKILL.md + scripts + plugin` · MIT
 
 ## 来自生产仓库的 Skills
 
@@ -198,9 +200,20 @@ Kotlin 团队和 Gradle 团队的官方 skill（不在 android/skills 仓库内�
 
 - [kakao/prevue](https://github.com/kakao/prevue) —— 每次保存后大约一秒，agent 就能看到 Compose Preview 的渲染结果。`tool + SKILL.md` · Apache-2.0
 - [PatilShreyas/debroid](https://github.com/PatilShreyas/debroid) —— 给 agent 用的无界面 JDWP 调试 CLI（断点、内存），附带 skill。`CLI + SKILL.md` · Apache-2.0
+- [XueHua-s/DroidXRay](https://github.com/XueHua-s/DroidXRay) —— 应用内调试中枢和 MCP 桥：查看/mock OkHttp 流量，查询/编辑 Room/SQLite/MMKV/DataStore，读取文件/日志，并在浏览器或 agent 中检查实时 View/Compose UI；release noop 构件不会把调试面带进正式包。`Android library + MCP + SKILL.md` · Apache-2.0 · 2026-12 新项目；只用于 debug 构建
 - [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) —— 用于模拟器/真机 UI 自动化的 MCP 服务。`MCP` · Apache-2.0
+- [callstack/agent-device](https://github.com/callstack/agent-device) —— 给 agent 检查、控制并验证 Android/iOS 等应用的 CLI、MCP 服务和类型化 Node.js API；基于 accessibility 快照、refs、可重放会话和可审查证据；本地使用不需要账号，托管设备云是可选项。`CLI + MCP + API` · MIT
 - [skydoves/android-skills-mcp](https://github.com/skydoves/android-skills-mcp) —— 通过 MCP 提供 android/skills，并能导出成 Cursor、Copilot 等工具的规则格式；只是重新打包，没有新增内容。`MCP / packager` · Apache-2.0
 - [Gracker/perfetto-tools](https://github.com/Gracker/perfetto-tools) —— 可复现的 Android Perfetto 抓取、FPS 测量与 Simpleperf 工作流：固定版本的工具链（Platform-Tools、Perfetto v57.2）、一键抓 trace 脚本、6 个预置 trace 配置、自动滑动 FPS 报告。`scripts` · Apache-2.0
+
+## 移动 GUI Agent 与评测
+
+这里放手机操作 agent 和评测环境，不是开发 skill。它们能控制真实设备，并可能把屏幕内容发给模型；请使用测试设备，先审查权限、凭据、网络流量和安装脚本。
+
+- [minitap-ai/mobile-use](https://github.com/minitap-ai/mobile-use) —— 开源自然语言 Android 设备与 iOS Simulator 操作 agent，采用多 agent planner/executor 架构，提供本地设备 quickstart、benchmark runner 和 `mobile-use-setup` agent skill；AndroidWorld 成绩为项目自报。`agent framework + SKILL.md` · Apache-2.0
+- [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) —— GitHub Actions 模板，在 Android 模拟器和 iOS Simulator 上并行运行 persona 驱动的 Claude 测试 agent；用截图报告流程、翻译、布局和无障碍问题，制品加密，有成本/停止上限，并明确说明结果非确定。`QA template + plugin + workflows` · MIT
+- [google-research/android_world](https://github.com/google-research/android_world) —— 面向自主 Android agent 的可复现真实模拟器 benchmark：20 个应用中的 116 个手工任务、动态参数实例化、稳定奖励信号和 MiniWoB++ 集成。`benchmark/environment` · Apache-2.0 · 比多数条目更早，但仍在维护，并被当前移动 agent 项目使用
+- [THUDM/Android-Lab](https://github.com/THUDM/Android-Lab) —— 系统化的 Android agent benchmark 与训练框架：9 个可离线运行应用中的 138 个任务、预定义 AVD/Docker 环境、可复现评测指标，以及 Android Instruct 数据集。`benchmark/environment + dataset` · MIT · 最近更新 2025-08
 
 ## 通用工程参考（非 Android 专属）
 

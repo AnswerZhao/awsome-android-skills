@@ -17,11 +17,12 @@ Agent Skills are modular `SKILL.md` instruction files that teach AI coding agent
 - [Vendor / SDK Skills](#vendor--sdk-skills)
 - [Rules & Instructions](#rules--instructions)
 - [Tools that work well with skills](#tools-that-work-well-with-skills)
+- [Mobile GUI Agents & Evaluation](#mobile-gui-agents--evaluation)
 - [General Engineering References (not Android-specific)](#general-engineering-references-not-android-specific)
 - [Using the Skills in This Repo](#using-the-skills-in-this-repo)
 - [Contributing](#contributing)
 
-Community entries use the format ``- [name](link) — purpose. `form` · license · note``. Star counts are left out on purpose: they drift quickly and are a popularity signal, not a quality check. Links last verified 2026-12-14.
+Community entries use the format ``- [name](link) — purpose. `form` · license · note``. Star counts are left out on purpose: they drift quickly and are a popularity signal, not a quality check. Links last verified 2026-12-23.
 
 ## Official Skills
 
@@ -174,6 +175,7 @@ Third-party skills, linked rather than copied into this repo. Review each projec
 - [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) — 17 Copilot-layout skills covering architecture/Hilt, data, coroutines, Compose, Gradle, accessibility. `SKILL.md (.github/skills)` · Apache-2.0 · last updated 2026-07
 - [android-native-dev (MiniMax-AI/skills)](https://github.com/MiniMax-AI/skills/tree/main/skills/android-native-dev) — General Android native guide: Material 3, Compose, accessibility, build troubleshooting; may overlap with official skills. `SKILL.md` · MIT
 - [Drjacky/claude-android-ninja](https://github.com/Drjacky/claude-android-ninja) — Single all-in-one Android skill (modular architecture, Hilt, Room, Navigation 3, Gradle) with extensive references/templates; solo-maintained, content not fully reviewed. `SKILL.md` · Apache-2.0 · last updated 2026-09
+- [fluxxion82/android-emulator-skill](https://github.com/fluxxion82/android-emulator-skill) — Scripts that let a coding agent build, test and drive Android apps through `adb`, `uiautomator`, emulator tools and Gradle; parser fixtures come from real API 33/35 emulators, with CI coverage for emulator tests and Claude Code/Codex plugin installs. `SKILL.md + scripts + plugin` · MIT
 
 ## Skills from Production Repos
 
@@ -198,9 +200,20 @@ Tools, CLIs and MCP servers rather than skill packs. Some ship a companion skill
 
 - [kakao/prevue](https://github.com/kakao/prevue) — Lets agents see Compose Previews about a second after each save. `tool + SKILL.md` · Apache-2.0
 - [PatilShreyas/debroid](https://github.com/PatilShreyas/debroid) — Headless JDWP debugger CLI for agents (breakpoints, memory) with a bundled skill. `CLI + SKILL.md` · Apache-2.0
+- [XueHua-s/DroidXRay](https://github.com/XueHua-s/DroidXRay) — In-app debug hub and MCP bridge: inspect and mock OkHttp traffic, query/edit Room/SQLite/MMKV/DataStore, read files/logs, and inspect live View/Compose UI from a browser or agent; the release noop artifact keeps the debug surface out of release builds. `Android library + MCP + SKILL.md` · Apache-2.0 · new project as of 2026-12; use in debug builds only
 - [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) — MCP server for emulator/device UI automation. `MCP` · Apache-2.0
+- [callstack/agent-device](https://github.com/callstack/agent-device) — CLI, MCP server and typed Node.js API for agents to inspect, control and verify Android/iOS and other apps through accessibility snapshots, refs, replayable sessions and reviewable evidence; local use needs no account, hosted device clouds are optional. `CLI + MCP + API` · MIT
 - [skydoves/android-skills-mcp](https://github.com/skydoves/android-skills-mcp) — Serves android/skills over MCP and exports them to Cursor/Copilot/other rule formats; packaging, not new content. `MCP / packager` · Apache-2.0
 - [Gracker/perfetto-tools](https://github.com/Gracker/perfetto-tools) — Reproducible Android Perfetto capture, FPS measurement, and Simpleperf workflows: pinned toolchain (Platform-Tools, Perfetto v57.2), one-click trace capture scripts, 6 preset trace configs, and automated scroll FPS reports. `scripts` · Apache-2.0
+
+## Mobile GUI Agents & Evaluation
+
+Phone-operation agents and benchmarks rather than development skills. They can control real devices and send screen content to models; use a test device and review permissions, credentials, network traffic and install scripts first.
+
+- [minitap-ai/mobile-use](https://github.com/minitap-ai/mobile-use) — Open-source natural-language agent for Android devices and iOS simulators with a multi-agent planner/executor architecture, local device quickstart, benchmark runner and a `mobile-use-setup` agent skill; the AndroidWorld result is self-reported. `agent framework + SKILL.md` · Apache-2.0
+- [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) — GitHub Actions template for parallel persona-driven Claude testers on Android emulators and iOS simulators; reports flow, localization, layout and accessibility issues with screenshots, encrypted artifacts, cost/stop limits, and explicit non-determinism boundaries. `QA template + plugin + workflows` · MIT
+- [google-research/android_world](https://github.com/google-research/android_world) — Reproducible live-emulator benchmark for autonomous Android agents: 116 hand-crafted tasks across 20 apps, dynamically instantiated parameters, durable reward signals and MiniWoB++ integration. `benchmark/environment` · Apache-2.0 · older than most entries, but still maintained and used by current mobile-agent projects
+- [THUDM/Android-Lab](https://github.com/THUDM/Android-Lab) — Systematic Android-agent benchmark and training framework: 138 tasks across nine offline-capable apps, predefined AVD/Docker environments, reproducible evaluation metrics, and the Android Instruct dataset. `benchmark/environment + dataset` · MIT · last updated 2025-08
 
 ## General Engineering References (not Android-specific)
 
